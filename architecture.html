@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Architecture | Design Studio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #333;
+            --accent: #gold;
+            --text: #fff;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .loader::after {
+            content: '';
+            width: 50px;
+            height: 50px;
+            border: 5px solid #fff;
+            border-top-color: gold;
+            border-radius: 50%;
+            animation: loading 0.75s ease infinite;
+        }
+
+        @keyframes loading {
+            from {
+                transform: rotate(0turn);
+            }
+            to {
+                transform: rotate(1turn);
+            }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .navbar.scrolled {
+            padding: 15px 50px;
+            background: rgba(0,0,0,0.95);
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: gold;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 100px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('modern-building.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.3s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px;
+            background: var(--secondary);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .about-image img {
+            width: 100%;
+            transition: 0.5s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--secondary);
+            padding: 30px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 100px;
+            background: var(--secondary);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .project-card img {
+            width: 100%;
+            transition: 0.5s;
+        }
+
+        .project-overlay {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: rgba(0,0,0,0.8);
+            transition: 0.3s;
+        }
+
+        .project-card:hover .project-overlay {
+            bottom: 0;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            background: var(--secondary);
+            border: none;
+            border-radius: 5px;
+            color: var(--text);
+        }
+
+        button {
+            padding: 15px 30px;
+            background: gold;
+            border: none;
+            border-radius: 5px;
+            color: var(--primary);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo" style="position: absolute; left: 20px;">
+            <img src="../Downloads/291823013_431038165702078_7237687402882723544_n-removebg-preview.png" alt="logo" height="60" width="60">
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="animate-text" style="animation: fadeInUp 1s ease forwards;">Crafting Modern Architectural Masterpieces</h1>
+            <p style="animation: fadeInUp 1s ease forwards 0.3s;">We transform visions into reality through innovative design and sustainable architecture.</p>
+            <button><a href="#projects" style="text-decoration: none; color: inherit;">Explore Our Work</a></button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="about-architecture.jpg" alt="About Us">
+            </div>
+            <div class="about-content">
+                <h2>About Our Studio</h2>
+                <p>With over two decades of experience, we've been at the forefront of architectural innovation. Our team of passionate architects and designers work tirelessly to create spaces that inspire and endure.</p>
+                <p>Founded in 2000, our studio has grown from a small local practice to an internationally recognized firm. We believe that great architecture goes beyond aesthetics - it's about creating sustainable, functional spaces that enhance people's lives.</p>
+                <div class="about-highlights">
+                    <div class="highlight">
+                        <h3>200+</h3>
+                        <p>Completed Projects</p>
+                    </div>
+                    <div class="highlight">
+                        <h3>50+</h3>
+                        <p>Design Awards</p>
+                    </div>
+                    <div class="highlight">
+                        <h3>25</h3>
+                        <p>Expert Architects</p>
+                    </div>
+                </div>
+                <p>Our approach combines innovative design thinking with environmental consciousness. We specialize in creating buildings that not only meet our clients' needs but also contribute positively to their communities and the environment. From concept to completion, we maintain the highest standards of architectural excellence and client satisfaction.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Architectural Design</h3>
+                <p>Comprehensive architectural solutions tailored to your vision.</p>
+            </div>
+            <div class="service-card">
+                <h3>Interior Design</h3>
+                <p>Creating harmonious spaces that reflect your style.</p>
+            </div>
+            <div class="service-card">
+                <h3>Urban Planning</h3>
+                <p>Sustainable urban development solutions for communities.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <h2>Featured Projects</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab" alt="Project 1">
+                <div class="project-overlay">
+                    <h3>Modern Office Complex</h3>
+                    <p>Location: New York</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1545558014-8692077e9b5c" alt="Project 2">
+                <div class="project-overlay">
+                    <h3>Luxury Residential Tower</h3>
+                    <p>Location: Dubai</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7" alt="Project 3">
+                <div class="project-overlay">
+                    <h3>Sustainable Museum</h3>
+                    <p>Location: London</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1557182307-a2fd5bcce397" alt="Project 4">
+                <div class="project-overlay">
+                    <h3>Shopping Mall Complex</h3>
+                    <p>Location: Singapore</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2" alt="Project 5">
+                <div class="project-overlay">
+                    <h3>Tech Campus</h3>
+                    <p>Location: San Francisco</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945" alt="Project 6">
+                <div class="project-overlay">
+                    <h3>Eco-Friendly Hotel</h3>
+                    <p>Location: Maldives</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1577223625816-7546f13df25d" alt="Project 7">
+                <div class="project-overlay">
+                    <h3>Sports Stadium</h3>
+                    <p>Location: Madrid</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1533929736458-ca588d08c8be" alt="Project 8">
+                <div class="project-overlay">
+                    <h3>Cultural Center</h3>
+                    <p>Location: Tokyo</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1562774053-701939374585" alt="Project 9">
+                <div class="project-overlay">
+                    <h3>University Campus</h3>
+                    <p>Location: Boston</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1586671267731-da2cf3ceeb80" alt="Project 10">
+                <div class="project-overlay">
+                    <h3>Healthcare Complex</h3>
+                    <p>Location: Toronto</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1577417345463-c25be8ce8a8e" alt="Project 11">
+                <div class="project-overlay">
+                    <h3>Waterfront Development</h3>
+                    <p>Location: Sydney</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1554435493-93422e8220c8" alt="Project 12">
+                <div class="project-overlay">
+                    <h3>Mixed-Use Development</h3>
+                    <p>Location: Shanghai</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1580041065738-e72023775cdc" alt="Project 13">
+                <div class="project-overlay">
+                    <h3>Residential Community</h3>
+                    <p>Location: Vancouver</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625" alt="Project 14">
+                <div class="project-overlay">
+                    <h3>Research Center</h3>
+                    <p>Location: Berlin</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1519833547756-d27ac120e2c6" alt="Project 15">
+                <div class="project-overlay">
+                    <h3>Convention Center</h3>
+                    <p>Location: Las Vegas</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1513829596324-4bb2800c5efb" alt="Project 16">
+                <div class="project-overlay">
+                    <h3>Airport Terminal</h3>
+                    <p>Location: Istanbul</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1561501900-3701fa6a0864" alt="Project 17">
+                <div class="project-overlay">
+                    <h3>Luxury Resort</h3>
+                    <p>Location: Bali</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1568667256549-094345857637" alt="Project 18">
+                <div class="project-overlay">
+                    <h3>Public Library</h3>
+                    <p>Location: Amsterdam</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8" alt="Project 19">
+                <div class="project-overlay">
+                    <h3>Corporate Headquarters</h3>
+                    <p>Location: Chicago</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1572947650440-e8a97ef053b2" alt="Project 20">
+                <div class="project-overlay">
+                    <h3>Art Gallery</h3>
+                    <p>Location: Paris</p>
+                </div>
+            </div>
+            <!-- Add more project cards as needed -->
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Get In Touch</h2>
+        <div class="contact-form">
+            <div class="form-group">
+                <input type="text" placeholder="Your Name">
+            </div>
+            <div class="form-group">
+                <input type="email" placeholder="Your Email">
+            </div>
+            <div class="form-group">
+                <textarea rows="5" placeholder="Your Message"></textarea>
+            </div>
+            <button type="submit">Send Message</button>
+        </div>
+    </section>
+
+    <script>
+        // Loading screen
+        window.addEventListener('load', () => {
+            const loader = document.querySelector('.loader');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.display = 'none';
+            }, 500);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.3
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
